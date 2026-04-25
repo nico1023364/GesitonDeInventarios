@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario - PWBE</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestion de Inventarios</h1>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="productos">Productos</button>
+        <button class="tab-btn" data-tab="proveedores">Proveedores</button>
+        <button class="tab-btn" data-tab="clientes">Clientes</button>
+        <button class="tab-btn" data-tab="pedidos">Pedidos</button>
+        <button class="tab-btn" data-tab="entregas">Gestion de Entregas</button>
+    </nav>
+
+    <main>
+        <!-- ========================= PRODUCTOS ========================= -->
+        <section id="tab-productos" class="tab-content active">
+            <h2>Productos</h2>
+            <div class="card">
+                <h3 id="titulo-form-producto">Crear producto</h3>
+                <form id="form-producto">
+                    <input type="hidden" name="idProducto">
+                    <input type="text"   name="nombre"      placeholder="Nombre" required>
+                    <input type="text"   name="descripcion" placeholder="Descripcion">
+                    <input type="number" name="precio"      placeholder="Precio" step="0.01" required>
+                    <input type="number" name="stock"       placeholder="Stock" required>
+                    <select name="idProveedor" required>
+                        <option value="">-- Seleccione proveedor --</option>
+                    </select>
+                    <div class="form-buttons">
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="secondary" id="cancelar-producto" style="display:none;">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Listado</h3>
+                <button id="btn-listar-productos">Refrescar</button>
+                <table id="tabla-productos">
+                    <thead>
+                        <tr><th>ID</th><th>Nombre</th><th>Descripcion</th><th>Precio</th><th>Stock</th><th>Proveedor</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================= PROVEEDORES ========================= -->
+        <section id="tab-proveedores" class="tab-content">
+            <h2>Proveedores</h2>
+            <div class="card">
+                <h3 id="titulo-form-proveedor">Crear proveedor</h3>
+                <form id="form-proveedor">
+                    <input type="hidden" name="idProveedor">
+                    <input type="text"  name="nombre"   placeholder="Nombre" required>
+                    <input type="text"  name="contacto" placeholder="Contacto">
+                    <input type="text"  name="telefono" placeholder="Telefono">
+                    <input type="email" name="email"    placeholder="Email">
+                    <div class="form-buttons">
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="secondary" id="cancelar-proveedor" style="display:none;">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Listado</h3>
+                <button id="btn-listar-proveedores">Refrescar</button>
+                <table id="tabla-proveedores">
+                    <thead>
+                        <tr><th>ID</th><th>Nombre</th><th>Contacto</th><th>Telefono</th><th>Email</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================= CLIENTES ========================= -->
+        <section id="tab-clientes" class="tab-content">
+            <h2>Clientes</h2>
+            <div class="card">
+                <h3 id="titulo-form-cliente">Crear cliente</h3>
+                <form id="form-cliente">
+                    <input type="hidden" name="idCliente">
+                    <input type="text"  name="nombre"    placeholder="Nombre" required>
+                    <input type="text"  name="direccion" placeholder="Direccion">
+                    <input type="text"  name="telefono"  placeholder="Telefono">
+                    <input type="email" name="email"     placeholder="Email">
+                    <div class="form-buttons">
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="secondary" id="cancelar-cliente" style="display:none;">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Listado</h3>
+                <button id="btn-listar-clientes">Refrescar</button>
+                <table id="tabla-clientes">
+                    <thead>
+                        <tr><th>ID</th><th>Nombre</th><th>Direccion</th><th>Telefono</th><th>Email</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================= PEDIDOS ========================= -->
+        <section id="tab-pedidos" class="tab-content">
+            <h2>Pedidos</h2>
+            <div class="card">
+                <h3>Crear pedido</h3>
+                <p class="hint">Cada pedido recibe un <strong>numero unico (ID)</strong> autogenerado.
+                Al crearlo se descuenta el stock automaticamente y se registra
+                en el historial de entregas con estado <strong>pendiente</strong>.</p>
+                <form id="form-pedido">
+                    <select name="idCliente" required>
+                        <option value="">-- Seleccione cliente --</option>
+                    </select>
+                    <div id="lineas-pedido"></div>
+                    <div class="form-buttons">
+                        <button type="button" id="btn-agregar-linea" class="secondary">+ Agregar producto</button>
+                        <button type="submit">Crear pedido</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Listado de pedidos</h3>
+                <p class="hint">Cambiar el estado registra automaticamente la transicion
+                en el historial. Usa "Ver entregas" para ver el seguimiento de un pedido.</p>
+                <button id="btn-listar-pedidos">Refrescar</button>
+                <div id="contenedor-pedidos"></div>
+            </div>
+        </section>
+
+        <!-- ========================= GESTION DE ENTREGAS ========================= -->
+        <section id="tab-entregas" class="tab-content">
+            <h2>Gestion de Entregas</h2>
+
+            <div class="card">
+                <h3>Programar / registrar entrega</h3>
+                <p class="hint">Registrar una entrega con fecha personalizada
+                (futura para programar, o pasada para corregir el historial).</p>
+                <form id="form-entrega">
+                    <select name="idPedido" required>
+                        <option value="">-- Seleccione pedido --</option>
+                    </select>
+                    <input type="date"   name="fechaEntrega"  required>
+                    <select name="estadoEntrega" required>
+                        <option value="">-- Estado --</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en proceso">En proceso</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="fallido">Fallido</option>
+                    </select>
+                    <div class="form-buttons">
+                        <button type="submit">Registrar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Filtrar historial</h3>
+                <div class="filtros">
+                    <label>Por pedido:</label>
+                    <select id="filtro-pedido">
+                        <option value="">-- Todos --</option>
+                    </select>
+                    <label>Por cliente:</label>
+                    <select id="filtro-cliente">
+                        <option value="">-- Todos --</option>
+                    </select>
+                    <button id="btn-aplicar-filtro">Aplicar</button>
+                    <button id="btn-limpiar-filtro" class="secondary">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 id="titulo-historial">Historial completo</h3>
+                <table id="tabla-historial">
+                    <thead>
+                        <tr>
+                            <th>ID Entrega</th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
